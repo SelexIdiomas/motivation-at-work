@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Motivation Quiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+}
+
+.container {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.question {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.answers label {
+  display: block;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+button {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 25px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.result {
+  display: none;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>What Motivates You at Work?</h1>
+
+<form id="quiz">
+
+<div class="question">
+<p>1. What matters most in a job?</p>
+<div class="answers">
+<label><input type="radio" name="q1" value="A"> Job security</label>
+<label><input type="radio" name="q1" value="B"> Learning new skills</label>
+<label><input type="radio" name="q1" value="C"> Work-life balance</label>
+<label><input type="radio" name="q1" value="D"> High salary</label>
+</div>
+</div>
+
+<div class="question">
+<p>2. Which benefit do you prefer?</p>
+<div class="answers">
+<label><input type="radio" name="q2" value="A"> Pension plan</label>
+<label><input type="radio" name="q2" value="B"> Training programs</label>
+<label><input type="radio" name="q2" value="C"> Flexible schedule</label>
+<label><input type="radio" name="q2" value="D"> Bonuses</label>
+</div>
+</div>
+
+<div class="question">
+<p>3. What motivates you more?</p>
+<div class="answers">
+<label><input type="radio" name="q3" value="A"> Feeling safe</label>
+<label><input type="radio" name="q3" value="B"> Growing professionally</label>
+<label><input type="radio" name="q3" value="C"> Having free time</label>
+<label><input type="radio" name="q3" value="D"> Earning more money</label>
+</div>
+</div>
+
+<div class="question">
+<p>4. Your ideal job is…</p>
+<div class="answers">
+<label><input type="radio" name="q4" value="A"> Stable and predictable</label>
+<label><input type="radio" name="q4" value="B"> Challenging and dynamic</label>
+<label><input type="radio" name="q4" value="C"> Flexible and relaxed</label>
+<label><input type="radio" name="q4" value="D"> Well-paid and rewarding</label>
+</div>
+</div>
+
+<div class="question">
+<p>5. What would you choose?</p>
+<div class="answers">
+<label><input type="radio" name="q5" value="A"> Long-term contract</label>
+<label><input type="radio" name="q5" value="B"> Career development plan</label>
+<label><input type="radio" name="q5" value="C"> Remote work</label>
+<label><input type="radio" name="q5" value="D"> Performance bonus</label>
+</div>
+</div>
+
+<button type="button" onclick="showResult()">See my result</button>
+
+</form>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function showResult() {
+  const answers = document.querySelectorAll('input[type="radio"]:checked');
+
+  if (answers.length < 5) {
+    alert("Please answer all questions");
+    return;
+  }
+
+  let scores = {A:0, B:0, C:0, D:0};
+
+  answers.forEach(a => {
+    scores[a.value]++;
+  });
+
+  let result = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+  let text = "";
+
+  if(result === "A"){
+    text = "<h2>Stability Seeker</h2><p>You value security and long-term benefits. You prefer stable environments where you feel safe.</p>";
+  }
+  if(result === "B"){
+    text = "<h2>Growth Seeker</h2><p>You are driven by learning and challenges. You want to improve constantly.</p>";
+  }
+  if(result === "C"){
+    text = "<h2>Freedom Seeker</h2><p>You prioritize flexibility and balance. Work should adapt to your life.</p>";
+  }
+  if(result === "D"){
+    text = "<h2>Reward Seeker</h2><p>You are motivated by money and recognition. You like clear rewards.</p>";
+  }
+
+  document.getElementById("result").innerHTML = text;
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
