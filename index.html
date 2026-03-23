@@ -32,12 +32,6 @@ h1 {
   text-align: center;
 }
 
-img {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
 .answers button {
   display: block;
   width: 100%;
@@ -72,6 +66,12 @@ img {
   display: none;
   text-align: left;
 }
+
+.result img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
 </style>
 </head>
 
@@ -95,7 +95,6 @@ img {
 const questions = [
 {
   q: "What matters most in a job?",
-  img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d",
   options: [
     {text:"Job security", type:"A"},
     {text:"Learning new skills", type:"B"},
@@ -105,7 +104,6 @@ const questions = [
 },
 {
   q: "Which benefit do you prefer?",
-  img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
   options: [
     {text:"Pension plan", type:"A"},
     {text:"Training programs", type:"B"},
@@ -115,7 +113,6 @@ const questions = [
 },
 {
   q: "What motivates you more?",
-  img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
   options: [
     {text:"Feeling safe", type:"A"},
     {text:"Growing professionally", type:"B"},
@@ -125,7 +122,6 @@ const questions = [
 },
 {
   q: "Your ideal job is…",
-  img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
   options: [
     {text:"Stable and predictable", type:"A"},
     {text:"Challenging and dynamic", type:"B"},
@@ -135,7 +131,6 @@ const questions = [
 },
 {
   q: "What would you choose?",
-  img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
   options: [
     {text:"Long-term contract", type:"A"},
     {text:"Career development plan", type:"B"},
@@ -153,7 +148,6 @@ function loadQuestion(){
   const quiz = document.getElementById("quiz");
 
   quiz.innerHTML = `
-    <img src="${q.img}">
     <h3>${q.q}</h3>
     <div class="answers">
       ${q.options.map(o => `<button onclick="selectAnswer('${o.type}')">${o.text}</button>`).join("")}
@@ -184,16 +178,35 @@ function showResult(){
   let text = "";
 
   if(result==="A"){
-    text = "<h2>🟦 Stability Seeker</h2><p>You value security, predictability, and long-term benefits. You feel most comfortable in environments where expectations are clear and risks are low. You tend to think ahead and prioritize stability over rapid change.</p><p><b>Reflection:</b> Are you missing opportunities by avoiding uncertainty?</p>";
+    text = `
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40">
+    <h2>🟦 Stability Seeker</h2>
+    <p>You value security, predictability, and long-term benefits. You feel most comfortable in environments where expectations are clear and risks are low.</p>
+    <p><b>Reflection:</b> Are you missing opportunities by avoiding uncertainty?</p>`;
   }
+
   if(result==="B"){
-    text = "<h2>🟩 Growth Seeker</h2><p>You are driven by learning, challenges, and personal development. You enjoy stepping out of your comfort zone and constantly improving your skills.</p><p><b>Reflection:</b> Are you giving yourself enough time to consolidate your progress?</p>";
+    text = `
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+    <h2>🟩 Growth Seeker</h2>
+    <p>You are driven by learning, challenges, and development. You enjoy improving and stepping out of your comfort zone.</p>
+    <p><b>Reflection:</b> Are you giving yourself time to consolidate your progress?</p>`;
   }
+
   if(result==="C"){
-    text = "<h2>🟨 Freedom Seeker</h2><p>You prioritize flexibility, independence, and work-life balance. You want a career that adapts to your lifestyle and gives you control over your time.</p><p><b>Reflection:</b> Are you sacrificing long-term growth for short-term comfort?</p>";
+    text = `
+    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe">
+    <h2>🟨 Freedom Seeker</h2>
+    <p>You prioritize flexibility, independence, and balance. You want work to adapt to your lifestyle.</p>
+    <p><b>Reflection:</b> Are you sacrificing long-term growth for short-term comfort?</p>`;
   }
+
   if(result==="D"){
-    text = "<h2>🟥 Reward Seeker</h2><p>You are motivated by results, recognition, and financial rewards. You like clear goals and tangible outcomes for your effort.</p><p><b>Reflection:</b> Are external rewards the only thing driving your decisions?</p>";
+    text = `
+    <img src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b">
+    <h2>🟥 Reward Seeker</h2>
+    <p>You are motivated by results, recognition, and rewards. You like clear goals and tangible outcomes.</p>
+    <p><b>Reflection:</b> Are external rewards the only thing driving your decisions?</p>`;
   }
 
   resultDiv.innerHTML = text;
