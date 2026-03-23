@@ -11,12 +11,12 @@
 body {
   font-family: 'Inter', sans-serif;
   margin: 0;
-  background: #f5f7fa;
+  background: #f4f6f8;
 }
 
 .container {
-  max-width: 700px;
-  margin: 50px auto;
+  max-width: 600px;
+  margin: 40px auto;
   padding: 20px;
 }
 
@@ -24,39 +24,53 @@ h1 {
   text-align: center;
 }
 
-.question {
+.card {
   background: white;
-  padding: 20px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+img {
+  width: 100%;
   border-radius: 10px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
-.answers label {
+.answers button {
   display: block;
+  width: 100%;
   margin: 10px 0;
+  padding: 12px;
+  border: none;
+  background: #eef2ff;
+  border-radius: 8px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-button {
-  display: block;
-  margin: 30px auto;
-  padding: 12px 25px;
-  border: none;
+.answers button:hover {
+  background: #c7d2fe;
+}
+
+.progress {
+  height: 6px;
+  background: #ddd;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  height: 6px;
   background: #6366f1;
-  color: white;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
+  width: 0%;
+  border-radius: 5px;
 }
 
 .result {
   display: none;
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  margin-top: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  text-align: left;
 }
 </style>
 </head>
@@ -67,101 +81,125 @@ button {
 
 <h1>What Motivates You at Work?</h1>
 
-<form id="quiz">
-
-<div class="question">
-<p>1. What matters most in a job?</p>
-<div class="answers">
-<label><input type="radio" name="q1" value="A"> Job security</label>
-<label><input type="radio" name="q1" value="B"> Learning new skills</label>
-<label><input type="radio" name="q1" value="C"> Work-life balance</label>
-<label><input type="radio" name="q1" value="D"> High salary</label>
-</div>
+<div class="progress">
+  <div class="progress-bar" id="progress"></div>
 </div>
 
-<div class="question">
-<p>2. Which benefit do you prefer?</p>
-<div class="answers">
-<label><input type="radio" name="q2" value="A"> Pension plan</label>
-<label><input type="radio" name="q2" value="B"> Training programs</label>
-<label><input type="radio" name="q2" value="C"> Flexible schedule</label>
-<label><input type="radio" name="q2" value="D"> Bonuses</label>
-</div>
-</div>
+<div class="card" id="quiz"></div>
 
-<div class="question">
-<p>3. What motivates you more?</p>
-<div class="answers">
-<label><input type="radio" name="q3" value="A"> Feeling safe</label>
-<label><input type="radio" name="q3" value="B"> Growing professionally</label>
-<label><input type="radio" name="q3" value="C"> Having free time</label>
-<label><input type="radio" name="q3" value="D"> Earning more money</label>
-</div>
-</div>
-
-<div class="question">
-<p>4. Your ideal job is…</p>
-<div class="answers">
-<label><input type="radio" name="q4" value="A"> Stable and predictable</label>
-<label><input type="radio" name="q4" value="B"> Challenging and dynamic</label>
-<label><input type="radio" name="q4" value="C"> Flexible and relaxed</label>
-<label><input type="radio" name="q4" value="D"> Well-paid and rewarding</label>
-</div>
-</div>
-
-<div class="question">
-<p>5. What would you choose?</p>
-<div class="answers">
-<label><input type="radio" name="q5" value="A"> Long-term contract</label>
-<label><input type="radio" name="q5" value="B"> Career development plan</label>
-<label><input type="radio" name="q5" value="C"> Remote work</label>
-<label><input type="radio" name="q5" value="D"> Performance bonus</label>
-</div>
-</div>
-
-<button type="button" onclick="showResult()">See my result</button>
-
-</form>
-
-<div class="result" id="result"></div>
+<div class="card result" id="result"></div>
 
 </div>
 
 <script>
-function showResult() {
-  const answers = document.querySelectorAll('input[type="radio"]:checked');
+const questions = [
+{
+  q: "What matters most in a job?",
+  img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d",
+  options: [
+    {text:"Job security", type:"A"},
+    {text:"Learning new skills", type:"B"},
+    {text:"Work-life balance", type:"C"},
+    {text:"High salary", type:"D"}
+  ]
+},
+{
+  q: "Which benefit do you prefer?",
+  img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
+  options: [
+    {text:"Pension plan", type:"A"},
+    {text:"Training programs", type:"B"},
+    {text:"Flexible schedule", type:"C"},
+    {text:"Bonuses", type:"D"}
+  ]
+},
+{
+  q: "What motivates you more?",
+  img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+  options: [
+    {text:"Feeling safe", type:"A"},
+    {text:"Growing professionally", type:"B"},
+    {text:"Having free time", type:"C"},
+    {text:"Earning more money", type:"D"}
+  ]
+},
+{
+  q: "Your ideal job is…",
+  img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
+  options: [
+    {text:"Stable and predictable", type:"A"},
+    {text:"Challenging and dynamic", type:"B"},
+    {text:"Flexible and relaxed", type:"C"},
+    {text:"Well-paid and rewarding", type:"D"}
+  ]
+},
+{
+  q: "What would you choose?",
+  img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+  options: [
+    {text:"Long-term contract", type:"A"},
+    {text:"Career development plan", type:"B"},
+    {text:"Remote work", type:"C"},
+    {text:"Performance bonus", type:"D"}
+  ]
+}
+];
 
-  if (answers.length < 5) {
-    alert("Please answer all questions");
-    return;
+let current = 0;
+let scores = {A:0,B:0,C:0,D:0};
+
+function loadQuestion(){
+  const q = questions[current];
+  const quiz = document.getElementById("quiz");
+
+  quiz.innerHTML = `
+    <img src="${q.img}">
+    <h3>${q.q}</h3>
+    <div class="answers">
+      ${q.options.map(o => `<button onclick="selectAnswer('${o.type}')">${o.text}</button>`).join("")}
+    </div>
+  `;
+
+  document.getElementById("progress").style.width = ((current)/questions.length)*100 + "%";
+}
+
+function selectAnswer(type){
+  scores[type]++;
+  current++;
+
+  if(current < questions.length){
+    loadQuestion();
+  } else {
+    showResult();
   }
+}
 
-  let scores = {A:0, B:0, C:0, D:0};
+function showResult(){
+  document.getElementById("quiz").style.display = "none";
+  const resultDiv = document.getElementById("result");
+  resultDiv.style.display = "block";
 
-  answers.forEach(a => {
-    scores[a.value]++;
-  });
-
-  let result = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+  let result = Object.keys(scores).reduce((a,b)=> scores[a]>scores[b]?a:b);
 
   let text = "";
 
-  if(result === "A"){
-    text = "<h2>Stability Seeker</h2><p>You value security and long-term benefits. You prefer stable environments where you feel safe.</p>";
+  if(result==="A"){
+    text = "<h2>🟦 Stability Seeker</h2><p>You value security, predictability, and long-term benefits. You feel most comfortable in environments where expectations are clear and risks are low. You tend to think ahead and prioritize stability over rapid change.</p><p><b>Reflection:</b> Are you missing opportunities by avoiding uncertainty?</p>";
   }
-  if(result === "B"){
-    text = "<h2>Growth Seeker</h2><p>You are driven by learning and challenges. You want to improve constantly.</p>";
+  if(result==="B"){
+    text = "<h2>🟩 Growth Seeker</h2><p>You are driven by learning, challenges, and personal development. You enjoy stepping out of your comfort zone and constantly improving your skills.</p><p><b>Reflection:</b> Are you giving yourself enough time to consolidate your progress?</p>";
   }
-  if(result === "C"){
-    text = "<h2>Freedom Seeker</h2><p>You prioritize flexibility and balance. Work should adapt to your life.</p>";
+  if(result==="C"){
+    text = "<h2>🟨 Freedom Seeker</h2><p>You prioritize flexibility, independence, and work-life balance. You want a career that adapts to your lifestyle and gives you control over your time.</p><p><b>Reflection:</b> Are you sacrificing long-term growth for short-term comfort?</p>";
   }
-  if(result === "D"){
-    text = "<h2>Reward Seeker</h2><p>You are motivated by money and recognition. You like clear rewards.</p>";
+  if(result==="D"){
+    text = "<h2>🟥 Reward Seeker</h2><p>You are motivated by results, recognition, and financial rewards. You like clear goals and tangible outcomes for your effort.</p><p><b>Reflection:</b> Are external rewards the only thing driving your decisions?</p>";
   }
 
-  document.getElementById("result").innerHTML = text;
-  document.getElementById("result").style.display = "block";
+  resultDiv.innerHTML = text;
 }
+
+loadQuestion();
 </script>
 
 </body>
